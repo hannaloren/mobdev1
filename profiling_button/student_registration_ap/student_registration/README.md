@@ -1,6 +1,8 @@
 # student_registration
 
-A new Flutter project.
+A project that can be used to record students registration by storing important information that are very much required to enroll or register into a school.
+
+It encompases storing data from students personal to academic information.
 
 ## Getting Started
 

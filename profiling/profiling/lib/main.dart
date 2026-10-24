@@ -21,8 +21,134 @@ class StudentProfileApp extends StatelessWidget {
   }
 }
 
-class StudentProfileScreen extends StatelessWidget {
+
+// ============================================================
+// STUDENT PROFILE DATA
+// ============================================================
+
+class StudentProfileData {
+  String name;
+  String course;
+  String description;
+  String studentId;
+  String yearLevel;
+  String email;
+  String program;
+
+  String collegeYear;
+  String collegeSchool;
+  String collegeCourse;
+
+  String seniorHighYear;
+  String seniorHighSchool;
+  String seniorHighCourse;
+
+  String juniorHighYear;
+  String juniorHighSchool;
+  String juniorHighCourse;
+
+  String elementaryYear;
+  String elementarySchool;
+  String elementaryCourse;
+
+  StudentProfileData({
+    required this.name,
+    required this.course,
+    required this.description,
+    required this.studentId,
+    required this.yearLevel,
+    required this.email,
+    required this.program,
+
+    required this.collegeYear,
+    required this.collegeSchool,
+    required this.collegeCourse,
+
+    required this.seniorHighYear,
+    required this.seniorHighSchool,
+    required this.seniorHighCourse,
+
+    required this.juniorHighYear,
+    required this.juniorHighSchool,
+    required this.juniorHighCourse,
+
+    required this.elementaryYear,
+    required this.elementarySchool,
+    required this.elementaryCourse,
+  });
+}
+
+
+// ============================================================
+// MAIN PROFILE SCREEN
+// ============================================================
+
+class StudentProfileScreen extends StatefulWidget {
   const StudentProfileScreen({super.key});
+
+  @override
+  State<StudentProfileScreen> createState() =>
+      _StudentProfileScreenState();
+}
+
+class _StudentProfileScreenState
+    extends State<StudentProfileScreen> {
+
+  StudentProfileData profile = StudentProfileData(
+    name: 'HANNA LOREN OBRA',
+    course: 'BS COMPUTER SCIENCE',
+    description: 'Computer Science Student',
+    studentId: '2510739',
+    yearLevel: '2nd Year',
+    email: 'hannaloren.obra@lorma.edu',
+    program: 'BSCS',
+
+    collegeYear: '2025 - PRESENT',
+    collegeSchool: 'LORMA COLLEGES',
+    collegeCourse: 'BS Computer Science',
+
+    seniorHighYear: '2023 - 2025',
+    seniorHighSchool:
+        'DMMMSU NLUC - Laboratory High School',
+    seniorHighCourse: 'STEM Strand',
+
+    juniorHighYear: '2019 - 2023',
+    juniorHighSchool: 'Bacnotan NHS',
+    juniorHighCourse: 'Special Science Class',
+
+    elementaryYear: '2013 - 2019',
+    elementarySchool: 'Bacnotan Elementary School',
+    elementaryCourse: 'Elementary Education',
+  );
+
+  // ==========================================================
+  // OPEN EDIT PAGE
+  // ==========================================================
+
+  Future<void> openEditProfile() async {
+
+    final updatedProfile = await Navigator.push(
+      context,
+
+      MaterialPageRoute(
+        builder: (context) => EditProfileScreen(
+          profile: profile,
+        ),
+      ),
+    );
+
+    // ========================================================
+    // RECEIVE UPDATED INFORMATION
+    // ========================================================
+
+    if (updatedProfile != null &&
+        updatedProfile is StudentProfileData) {
+
+      setState(() {
+        profile = updatedProfile;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,14 +166,19 @@ class StudentProfileScreen extends StatelessWidget {
 
                 decoration: BoxDecoration(
                   color: const Color(0xFF111111),
-                  borderRadius: BorderRadius.circular(18),
+
+                  borderRadius:
+                      BorderRadius.circular(18),
+
                   border: Border.all(
                     color: const Color(0xFFD4AF37),
                     width: 1,
                   ),
+
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.5),
+                      color:
+                          Colors.black.withOpacity(0.5),
                       blurRadius: 30,
                       offset: const Offset(0, 15),
                     ),
@@ -65,9 +196,9 @@ class StudentProfileScreen extends StatelessWidget {
 
                     children: [
 
-                      // =========================================
+                      // ======================================
                       // HEADER
-                      // =========================================
+                      // ======================================
 
                       Row(
                         mainAxisAlignment:
@@ -81,9 +212,11 @@ class StudentProfileScreen extends StatelessWidget {
                           const Text(
                             'H.',
                             style: TextStyle(
-                              color: Color(0xFFD4AF37),
+                              color:
+                                  Color(0xFFD4AF37),
                               fontSize: 25,
-                              fontWeight: FontWeight.bold,
+                              fontWeight:
+                                  FontWeight.bold,
                               letterSpacing: 1,
                             ),
                           ),
@@ -99,7 +232,8 @@ class StudentProfileScreen extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight:
+                                      FontWeight.bold,
                                   letterSpacing: 2,
                                 ),
                               ),
@@ -109,7 +243,8 @@ class StudentProfileScreen extends StatelessWidget {
                               Text(
                                 'LORMA COLLEGES',
                                 style: TextStyle(
-                                  color: Color(0xFFD4AF37),
+                                  color:
+                                      Color(0xFFD4AF37),
                                   fontSize: 8,
                                   letterSpacing: 1.5,
                                 ),
@@ -121,27 +256,24 @@ class StudentProfileScreen extends StatelessWidget {
 
                       const SizedBox(height: 18),
 
-                      // GOLD DIVIDER
-
                       Container(
                         width: double.infinity,
                         height: 1,
-                        color: const Color(0xFFD4AF37),
+                        color:
+                            const Color(0xFFD4AF37),
                       ),
 
                       const SizedBox(height: 28),
 
-                      // =========================================
+                      // ======================================
                       // PROFILE HEADER
-                      // =========================================
+                      // ======================================
 
                       Row(
                         crossAxisAlignment:
                             CrossAxisAlignment.center,
 
                         children: [
-
-                          // PHOTO
 
                           Stack(
                             alignment:
@@ -153,23 +285,28 @@ class StudentProfileScreen extends StatelessWidget {
                                 width: 105,
                                 height: 105,
 
-                                decoration: BoxDecoration(
+                                decoration:
+                                    BoxDecoration(
                                   borderRadius:
-                                      BorderRadius.circular(12),
+                                      BorderRadius
+                                          .circular(12),
 
                                   border: Border.all(
                                     color:
-                                        const Color(0xFFD4AF37),
+                                        const Color(
+                                            0xFFD4AF37),
                                     width: 2,
                                   ),
                                 ),
 
                                 padding:
-                                    const EdgeInsets.all(3),
+                                    const EdgeInsets
+                                        .all(3),
 
                                 child: ClipRRect(
                                   borderRadius:
-                                      BorderRadius.circular(9),
+                                      BorderRadius
+                                          .circular(9),
 
                                   child: Image.asset(
                                     'assets/profile.jpg',
@@ -177,14 +314,16 @@ class StudentProfileScreen extends StatelessWidget {
 
                                     errorBuilder:
                                         (
-                                          context,
-                                          error,
-                                          stackTrace,
-                                        ) {
+                                      context,
+                                      error,
+                                      stackTrace,
+                                    ) {
                                       return const Icon(
-                                        Icons.person_outline,
+                                        Icons
+                                            .person_outline,
                                         color:
-                                            Color(0xFFD4AF37),
+                                            Color(
+                                                0xFFD4AF37),
                                         size: 50,
                                       );
                                     },
@@ -192,28 +331,31 @@ class StudentProfileScreen extends StatelessWidget {
                                 ),
                               ),
 
-                              // VERIFIED ICON
-
                               Container(
                                 width: 28,
                                 height: 28,
 
-                                decoration: BoxDecoration(
+                                decoration:
+                                    BoxDecoration(
                                   color:
-                                      const Color(0xFFD4AF37),
+                                      const Color(
+                                          0xFFD4AF37),
 
                                   borderRadius:
-                                      BorderRadius.circular(7),
+                                      BorderRadius
+                                          .circular(7),
 
                                   border: Border.all(
                                     color:
-                                        const Color(0xFF111111),
+                                        const Color(
+                                            0xFF111111),
                                     width: 2,
                                   ),
                                 ),
 
                                 child: const Icon(
-                                  Icons.verified_outlined,
+                                  Icons
+                                      .verified_outlined,
                                   color: Colors.black,
                                   size: 15,
                                 ),
@@ -223,22 +365,23 @@ class StudentProfileScreen extends StatelessWidget {
 
                           const SizedBox(width: 20),
 
-                          // NAME + COURSE
-
                           Expanded(
                             child: Column(
                               crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                                  CrossAxisAlignment
+                                      .start,
 
                               children: [
 
-                                const Text(
-                                  'HANNA LOREN OBRA',
+                                Text(
+                                  profile.name,
 
-                                  style: TextStyle(
+                                  style:
+                                      const TextStyle(
                                     color: Colors.white,
                                     fontSize: 21,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight:
+                                        FontWeight.bold,
                                     letterSpacing: 0.7,
                                   ),
                                 ),
@@ -249,30 +392,36 @@ class StudentProfileScreen extends StatelessWidget {
                                   width: 40,
                                   height: 2,
                                   color:
-                                      const Color(0xFFD4AF37),
+                                      const Color(
+                                          0xFFD4AF37),
                                 ),
 
                                 const SizedBox(height: 9),
 
-                                const Text(
-                                  'BS COMPUTER SCIENCE',
+                                Text(
+                                  profile.course,
 
-                                  style: TextStyle(
+                                  style:
+                                      const TextStyle(
                                     color:
-                                        Color(0xFFD4AF37),
+                                        Color(
+                                            0xFFD4AF37),
                                     fontSize: 10,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight:
+                                        FontWeight.bold,
                                     letterSpacing: 1.5,
                                   ),
                                 ),
 
                                 const SizedBox(height: 5),
 
-                                const Text(
-                                  'Computer Science Student',
+                                Text(
+                                  profile.description,
 
-                                  style: TextStyle(
-                                    color: Colors.white54,
+                                  style:
+                                      const TextStyle(
+                                    color:
+                                        Colors.white54,
                                     fontSize: 11,
                                   ),
                                 ),
@@ -284,9 +433,9 @@ class StudentProfileScreen extends StatelessWidget {
 
                       const SizedBox(height: 30),
 
-                      // =========================================
+                      // ======================================
                       // STUDENT INFORMATION
-                      // =========================================
+                      // ======================================
 
                       const Text(
                         'STUDENT INFORMATION',
@@ -303,10 +452,14 @@ class StudentProfileScreen extends StatelessWidget {
                       Container(
                         width: double.infinity,
 
-                        padding: const EdgeInsets.all(10),
+                        padding:
+                            const EdgeInsets.all(10),
 
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF181818),
+                        decoration:
+                            BoxDecoration(
+                          color:
+                              const Color(0xFF181818),
+
                           borderRadius:
                               BorderRadius.circular(12),
 
@@ -324,31 +477,41 @@ class StudentProfileScreen extends StatelessWidget {
                                 Expanded(
                                   child: ProfileInfo(
                                     icon:
-                                        Icons.badge_outlined,
-                                    label: 'STUDENT ID',
-                                    value: '2510739',
+                                        Icons
+                                            .badge_outlined,
+                                    label:
+                                        'STUDENT ID',
+                                    value:
+                                        profile.studentId,
                                   ),
                                 ),
 
                                 Expanded(
                                   child: ProfileInfo(
                                     icon:
-                                        Icons.school_outlined,
-                                    label: 'YEAR LEVEL',
-                                    value: '2nd Year',
+                                        Icons
+                                            .school_outlined,
+                                    label:
+                                        'YEAR LEVEL',
+                                    value:
+                                        profile.yearLevel,
                                   ),
                                 ),
                               ],
                             ),
 
-                            const SizedBox(height: 18),
+                            const SizedBox(
+                              height: 18,
+                            ),
 
                             Container(
                               height: 1,
                               color: Colors.white10,
                             ),
 
-                            const SizedBox(height: 18),
+                            const SizedBox(
+                              height: 18,
+                            ),
 
                             Row(
                               children: [
@@ -356,10 +519,11 @@ class StudentProfileScreen extends StatelessWidget {
                                 Expanded(
                                   child: ProfileInfo(
                                     icon:
-                                        Icons.email_outlined,
+                                        Icons
+                                            .email_outlined,
                                     label: 'EMAIL',
                                     value:
-                                        'hannaloren.obra@lorma.edu',
+                                        profile.email,
                                   ),
                                 ),
 
@@ -368,7 +532,8 @@ class StudentProfileScreen extends StatelessWidget {
                                     icon: Icons
                                         .account_balance_outlined,
                                     label: 'PROGRAM',
-                                    value: 'BSCS',
+                                    value:
+                                        profile.program,
                                   ),
                                 ),
                               ],
@@ -379,9 +544,9 @@ class StudentProfileScreen extends StatelessWidget {
 
                       const SizedBox(height: 28),
 
-                      // =========================================
-                      // EDUCATIONAL HISTORY
-                      // =========================================
+                      // ======================================
+                      // HISTORY
+                      // ======================================
 
                       const Text(
                         'HISTORY',
@@ -398,15 +563,19 @@ class StudentProfileScreen extends StatelessWidget {
                       Container(
                         width: double.infinity,
 
-                        padding: const EdgeInsets.fromLTRB(
+                        padding:
+                            const EdgeInsets.fromLTRB(
                           14,
                           16,
                           14,
                           10,
                         ),
 
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF181818),
+                        decoration:
+                            BoxDecoration(
+                          color:
+                              const Color(0xFF181818),
+
                           borderRadius:
                               BorderRadius.circular(12),
 
@@ -418,50 +587,54 @@ class StudentProfileScreen extends StatelessWidget {
                         child: Column(
                           children: [
 
-                            // COLLEGE
-
                             EducationHistoryItem(
-                              year: '2025 - PRESENT',
-                              school: 'LORMA COLLEGES',
+                              year:
+                                  profile.collegeYear,
+                              school:
+                                  profile.collegeSchool,
                               course:
-                                  'BS Computer Science',
+                                  profile.collegeCourse,
                               icon:
                                   Icons.school_outlined,
                               isFirst: true,
                             ),
 
-                            // SENIOR HIGH SCHOOL
-
                             EducationHistoryItem(
-                              year: '2023 - 2025',
+                              year:
+                                  profile.seniorHighYear,
                               school:
-                                  'DMMMSU NLUC - Laboratory High School',
-                              course: 'STEM Strand',
+                                  profile.seniorHighSchool,
+                              course:
+                                  profile.seniorHighCourse,
                               icon:
-                                  Icons.menu_book_outlined,
+                                  Icons
+                                      .menu_book_outlined,
                             ),
 
-                            // JUNIOR HIGH SCHOOL
-
                             EducationHistoryItem(
-                              year: '2019 - 2023',
-                              school: 'Bacnotan NHS',
+                              year:
+                                  profile.juniorHighYear,
+                              school:
+                                  profile.juniorHighSchool,
                               course:
-                                  'Special Science Class',
+                                  profile.juniorHighCourse,
                               icon:
-                                  Icons.auto_stories_outlined,
+                                  Icons
+                                      .auto_stories_outlined,
                             ),
 
-                            // ELEMENTARY
-
                             EducationHistoryItem(
-                              year: '2013 - 2019',
+                              year:
+                                  profile.elementaryYear,
                               school:
-                                  'Bacnotan Elementary School',
+                                  profile
+                                      .elementarySchool,
                               course:
-                                  'Elementary Education',
+                                  profile
+                                      .elementaryCourse,
                               icon:
-                                  Icons.child_care_outlined,
+                                  Icons
+                                      .child_care_outlined,
                               isLast: true,
                             ),
                           ],
@@ -470,16 +643,17 @@ class StudentProfileScreen extends StatelessWidget {
 
                       const SizedBox(height: 28),
 
-                      // =========================================
+                      // ======================================
                       // EDIT PROFILE BUTTON
-                      // =========================================
+                      // ======================================
 
                       SizedBox(
                         width: double.infinity,
-                        height: 30,
+                        height: 45,
 
                         child: ElevatedButton.icon(
-                          onPressed: () {},
+                          onPressed:
+                              openEditProfile,
 
                           icon: const Icon(
                             Icons.edit_outlined,
@@ -491,7 +665,8 @@ class StudentProfileScreen extends StatelessWidget {
 
                             style: TextStyle(
                               fontSize: 11,
-                              fontWeight: FontWeight.bold,
+                              fontWeight:
+                                  FontWeight.bold,
                               letterSpacing: 1.5,
                             ),
                           ),
@@ -499,7 +674,8 @@ class StudentProfileScreen extends StatelessWidget {
                           style:
                               ElevatedButton.styleFrom(
                             backgroundColor:
-                                const Color(0xFFD4AF37),
+                                const Color(
+                                    0xFFD4AF37),
 
                             foregroundColor:
                                 Colors.black,
@@ -517,17 +693,13 @@ class StudentProfileScreen extends StatelessWidget {
 
                       const SizedBox(height: 18),
 
-                      // =========================================
-                      // FOOTER
-                      // =========================================
-
                       Center(
                         child: Text(
                           'LORMA COLLEGES • COMPUTER SCIENCE',
 
                           style: TextStyle(
-                            color:
-                                Colors.white.withOpacity(0.3),
+                            color: Colors.white
+                                .withOpacity(0.3),
                             fontSize: 8,
                             letterSpacing: 1.3,
                           ),
@@ -537,6 +709,797 @@ class StudentProfileScreen extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+// ============================================================
+// EDIT PROFILE SCREEN
+// ============================================================
+
+class EditProfileScreen extends StatefulWidget {
+  final StudentProfileData profile;
+
+  const EditProfileScreen({
+    super.key,
+    required this.profile,
+  });
+
+  @override
+  State<EditProfileScreen> createState() =>
+      _EditProfileScreenState();
+}
+
+class _EditProfileScreenState
+    extends State<EditProfileScreen> {
+
+  late TextEditingController nameController;
+  late TextEditingController courseController;
+  late TextEditingController descriptionController;
+
+  late TextEditingController studentIdController;
+  late TextEditingController yearLevelController;
+  late TextEditingController emailController;
+  late TextEditingController programController;
+
+  late TextEditingController collegeYearController;
+  late TextEditingController collegeSchoolController;
+  late TextEditingController collegeCourseController;
+
+  late TextEditingController seniorHighYearController;
+  late TextEditingController seniorHighSchoolController;
+  late TextEditingController seniorHighCourseController;
+
+  late TextEditingController juniorHighYearController;
+  late TextEditingController juniorHighSchoolController;
+  late TextEditingController juniorHighCourseController;
+
+  late TextEditingController elementaryYearController;
+  late TextEditingController elementarySchoolController;
+  late TextEditingController elementaryCourseController;
+
+
+  @override
+  void initState() {
+    super.initState();
+
+    nameController =
+        TextEditingController(
+      text: widget.profile.name,
+    );
+
+    courseController =
+        TextEditingController(
+      text: widget.profile.course,
+    );
+
+    descriptionController =
+        TextEditingController(
+      text: widget.profile.description,
+    );
+
+    studentIdController =
+        TextEditingController(
+      text: widget.profile.studentId,
+    );
+
+    yearLevelController =
+        TextEditingController(
+      text: widget.profile.yearLevel,
+    );
+
+    emailController =
+        TextEditingController(
+      text: widget.profile.email,
+    );
+
+    programController =
+        TextEditingController(
+      text: widget.profile.program,
+    );
+
+    collegeYearController =
+        TextEditingController(
+      text: widget.profile.collegeYear,
+    );
+
+    collegeSchoolController =
+        TextEditingController(
+      text: widget.profile.collegeSchool,
+    );
+
+    collegeCourseController =
+        TextEditingController(
+      text: widget.profile.collegeCourse,
+    );
+
+    seniorHighYearController =
+        TextEditingController(
+      text: widget.profile.seniorHighYear,
+    );
+
+    seniorHighSchoolController =
+        TextEditingController(
+      text: widget.profile.seniorHighSchool,
+    );
+
+    seniorHighCourseController =
+        TextEditingController(
+      text: widget.profile.seniorHighCourse,
+    );
+
+    juniorHighYearController =
+        TextEditingController(
+      text: widget.profile.juniorHighYear,
+    );
+
+    juniorHighSchoolController =
+        TextEditingController(
+      text: widget.profile.juniorHighSchool,
+    );
+
+    juniorHighCourseController =
+        TextEditingController(
+      text: widget.profile.juniorHighCourse,
+    );
+
+    elementaryYearController =
+        TextEditingController(
+      text: widget.profile.elementaryYear,
+    );
+
+    elementarySchoolController =
+        TextEditingController(
+      text: widget.profile.elementarySchool,
+    );
+
+    elementaryCourseController =
+        TextEditingController(
+      text: widget.profile.elementaryCourse,
+    );
+  }
+
+
+  @override
+  void dispose() {
+
+    nameController.dispose();
+    courseController.dispose();
+    descriptionController.dispose();
+
+    studentIdController.dispose();
+    yearLevelController.dispose();
+    emailController.dispose();
+    programController.dispose();
+
+    collegeYearController.dispose();
+    collegeSchoolController.dispose();
+    collegeCourseController.dispose();
+
+    seniorHighYearController.dispose();
+    seniorHighSchoolController.dispose();
+    seniorHighCourseController.dispose();
+
+    juniorHighYearController.dispose();
+    juniorHighSchoolController.dispose();
+    juniorHighCourseController.dispose();
+
+    elementaryYearController.dispose();
+    elementarySchoolController.dispose();
+    elementaryCourseController.dispose();
+
+    super.dispose();
+  }
+
+
+  // ==========================================================
+  // SAVE PROFILE
+  // ==========================================================
+
+  void saveProfile() {
+
+    final updatedProfile = StudentProfileData(
+
+      name: nameController.text,
+      course: courseController.text,
+      description:
+          descriptionController.text,
+
+      studentId:
+          studentIdController.text,
+
+      yearLevel:
+          yearLevelController.text,
+
+      email:
+          emailController.text,
+
+      program:
+          programController.text,
+
+      collegeYear:
+          collegeYearController.text,
+
+      collegeSchool:
+          collegeSchoolController.text,
+
+      collegeCourse:
+          collegeCourseController.text,
+
+      seniorHighYear:
+          seniorHighYearController.text,
+
+      seniorHighSchool:
+          seniorHighSchoolController.text,
+
+      seniorHighCourse:
+          seniorHighCourseController.text,
+
+      juniorHighYear:
+          juniorHighYearController.text,
+
+      juniorHighSchool:
+          juniorHighSchoolController.text,
+
+      juniorHighCourse:
+          juniorHighCourseController.text,
+
+      elementaryYear:
+          elementaryYearController.text,
+
+      elementarySchool:
+          elementarySchoolController.text,
+
+      elementaryCourse:
+          elementaryCourseController.text,
+    );
+
+    Navigator.pop(
+      context,
+      updatedProfile,
+    );
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      backgroundColor:
+          const Color(0xFF0B0B0B),
+
+      appBar: AppBar(
+        backgroundColor:
+            const Color(0xFF111111),
+
+        foregroundColor:
+            Colors.white,
+
+        elevation: 0,
+
+        title: const Text(
+          'EDIT PROFILE',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.5,
+          ),
+        ),
+
+        iconTheme: const IconThemeData(
+          color: Color(0xFFD4AF37),
+        ),
+      ),
+
+      body: SafeArea(
+        child: SingleChildScrollView(
+
+          child: Center(
+            child: Padding(
+              padding:
+                  const EdgeInsets.all(24),
+
+              child: Container(
+                width: 430,
+
+                padding:
+                    const EdgeInsets.all(24),
+
+                decoration:
+                    BoxDecoration(
+                  color:
+                      const Color(0xFF111111),
+
+                  borderRadius:
+                      BorderRadius.circular(18),
+
+                  border: Border.all(
+                    color:
+                        const Color(0xFFD4AF37),
+                    width: 1,
+                  ),
+
+                  boxShadow: [
+                    BoxShadow(
+                      color:
+                          Colors.black
+                              .withOpacity(0.5),
+                      blurRadius: 30,
+                      offset:
+                          const Offset(0, 15),
+                    ),
+                  ],
+                ),
+
+                child: Column(
+                  mainAxisSize:
+                      MainAxisSize.min,
+
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+
+                  children: [
+
+                    const Text(
+                      'PROFILE DETAILS',
+                      style: TextStyle(
+                        color:
+                            Color(0xFFD4AF37),
+                        fontSize: 10,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    EditField(
+                      label: 'FULL NAME',
+                      controller:
+                          nameController,
+                      icon:
+                          Icons.person_outline,
+                    ),
+
+                    EditField(
+                      label: 'COURSE',
+                      controller:
+                          courseController,
+                      icon:
+                          Icons.school_outlined,
+                    ),
+
+                    EditField(
+                      label: 'DESCRIPTION',
+                      controller:
+                          descriptionController,
+                      icon:
+                          Icons
+                              .description_outlined,
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const Text(
+                      'STUDENT INFORMATION',
+                      style: TextStyle(
+                        color:
+                            Color(0xFFD4AF37),
+                        fontSize: 10,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    EditField(
+                      label: 'STUDENT ID',
+                      controller:
+                          studentIdController,
+                      icon:
+                          Icons.badge_outlined,
+                    ),
+
+                    EditField(
+                      label: 'YEAR LEVEL',
+                      controller:
+                          yearLevelController,
+                      icon:
+                          Icons
+                              .calendar_today_outlined,
+                    ),
+
+                    EditField(
+                      label: 'EMAIL',
+                      controller:
+                          emailController,
+                      icon:
+                          Icons.email_outlined,
+                    ),
+
+                    EditField(
+                      label: 'PROGRAM',
+                      controller:
+                          programController,
+                      icon:
+                          Icons
+                              .account_balance_outlined,
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const Text(
+                      'EDUCATIONAL HISTORY',
+                      style: TextStyle(
+                        color:
+                            Color(0xFFD4AF37),
+                        fontSize: 10,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const Text(
+                      'COLLEGE',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    EditField(
+                      label: 'YEAR',
+                      controller:
+                          collegeYearController,
+                      icon:
+                          Icons
+                              .calendar_today_outlined,
+                    ),
+
+                    EditField(
+                      label: 'SCHOOL',
+                      controller:
+                          collegeSchoolController,
+                      icon:
+                          Icons.school_outlined,
+                    ),
+
+                    EditField(
+                      label: 'COURSE',
+                      controller:
+                          collegeCourseController,
+                      icon:
+                          Icons.menu_book_outlined,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    const Text(
+                      'SENIOR HIGH SCHOOL',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    EditField(
+                      label: 'YEAR',
+                      controller:
+                          seniorHighYearController,
+                      icon:
+                          Icons
+                              .calendar_today_outlined,
+                    ),
+
+                    EditField(
+                      label: 'SCHOOL',
+                      controller:
+                          seniorHighSchoolController,
+                      icon:
+                          Icons.school_outlined,
+                    ),
+
+                    EditField(
+                      label: 'STRAND / COURSE',
+                      controller:
+                          seniorHighCourseController,
+                      icon:
+                          Icons.menu_book_outlined,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    const Text(
+                      'JUNIOR HIGH SCHOOL',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    EditField(
+                      label: 'YEAR',
+                      controller:
+                          juniorHighYearController,
+                      icon:
+                          Icons
+                              .calendar_today_outlined,
+                    ),
+
+                    EditField(
+                      label: 'SCHOOL',
+                      controller:
+                          juniorHighSchoolController,
+                      icon:
+                          Icons.school_outlined,
+                    ),
+
+                    EditField(
+                      label: 'PROGRAM / CLASS',
+                      controller:
+                          juniorHighCourseController,
+                      icon:
+                          Icons.menu_book_outlined,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    const Text(
+                      'ELEMENTARY',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight:
+                            FontWeight.bold,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    EditField(
+                      label: 'YEAR',
+                      controller:
+                          elementaryYearController,
+                      icon:
+                          Icons
+                              .calendar_today_outlined,
+                    ),
+
+                    EditField(
+                      label: 'SCHOOL',
+                      controller:
+                          elementarySchoolController,
+                      icon:
+                          Icons.school_outlined,
+                    ),
+
+                    EditField(
+                      label: 'PROGRAM',
+                      controller:
+                          elementaryCourseController,
+                      icon:
+                          Icons.menu_book_outlined,
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // ======================================
+                    // SAVE BUTTON
+                    // ======================================
+
+                    SizedBox(
+                      width:
+                          double.infinity,
+                      height: 48,
+
+                      child:
+                          ElevatedButton.icon(
+                        onPressed:
+                            saveProfile,
+
+                        icon: const Icon(
+                          Icons
+                              .save_outlined,
+                          size: 18,
+                        ),
+
+                        label: const Text(
+                          'SAVE CHANGES',
+
+                          style:
+                              TextStyle(
+                            fontSize: 11,
+                            fontWeight:
+                                FontWeight.bold,
+                            letterSpacing:
+                                1.5,
+                          ),
+                        ),
+
+                        style:
+                            ElevatedButton
+                                .styleFrom(
+                          backgroundColor:
+                              const Color(
+                                  0xFFD4AF37),
+
+                          foregroundColor:
+                              Colors.black,
+
+                          elevation: 0,
+
+                          shape:
+                              RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius
+                                    .circular(9),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    SizedBox(
+                      width:
+                          double.infinity,
+                      height: 45,
+
+                      child:
+                          OutlinedButton(
+                        onPressed: () {
+                          Navigator.pop(
+                              context);
+                        },
+
+                        style:
+                            OutlinedButton
+                                .styleFrom(
+                          foregroundColor:
+                              Colors.white,
+
+                          side:
+                              const BorderSide(
+                            color:
+                                Colors.white24,
+                          ),
+
+                          shape:
+                              RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius
+                                    .circular(9),
+                          ),
+                        ),
+
+                        child: const Text(
+                          'CANCEL',
+                          style:
+                              TextStyle(
+                            fontSize: 10,
+                            fontWeight:
+                                FontWeight.bold,
+                            letterSpacing:
+                                1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+// ============================================================
+// EDIT FIELD
+// ============================================================
+
+class EditField extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final IconData icon;
+
+  const EditField({
+    super.key,
+    required this.label,
+    required this.controller,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Padding(
+      padding:
+          const EdgeInsets.only(bottom: 12),
+
+      child: TextField(
+        controller: controller,
+
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11,
+        ),
+
+        cursorColor:
+            const Color(0xFFD4AF37),
+
+        decoration: InputDecoration(
+          labelText: label,
+
+          labelStyle:
+              const TextStyle(
+            color: Colors.white38,
+            fontSize: 9,
+          ),
+
+          prefixIcon: Icon(
+            icon,
+            color:
+                const Color(0xFFD4AF37),
+            size: 17,
+          ),
+
+          filled: true,
+
+          fillColor:
+              const Color(0xFF181818),
+
+          enabledBorder:
+              OutlineInputBorder(
+            borderRadius:
+                BorderRadius.circular(9),
+
+            borderSide:
+                const BorderSide(
+              color: Colors.white12,
+            ),
+          ),
+
+          focusedBorder:
+              OutlineInputBorder(
+            borderRadius:
+                BorderRadius.circular(9),
+
+            borderSide:
+                const BorderSide(
+              color:
+                  Color(0xFFD4AF37),
             ),
           ),
         ),
@@ -585,7 +1548,8 @@ class ProfileInfo extends StatelessWidget {
 
           child: Icon(
             icon,
-            color: const Color(0xFFD4AF37),
+            color:
+                const Color(0xFFD4AF37),
             size: 15,
           ),
         ),
@@ -605,7 +1569,8 @@ class ProfileInfo extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white38,
                   fontSize: 7,
-                  fontWeight: FontWeight.bold,
+                  fontWeight:
+                      FontWeight.bold,
                   letterSpacing: 1,
                 ),
               ),
@@ -615,12 +1580,14 @@ class ProfileInfo extends StatelessWidget {
               Text(
                 value,
                 maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+                overflow:
+                    TextOverflow.ellipsis,
 
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 10,
-                  fontWeight: FontWeight.w500,
+                  fontWeight:
+                      FontWeight.w500,
                 ),
               ),
             ],
@@ -636,7 +1603,9 @@ class ProfileInfo extends StatelessWidget {
 // EDUCATIONAL HISTORY ITEM
 // ============================================================
 
-class EducationHistoryItem extends StatelessWidget {
+class EducationHistoryItem
+    extends StatelessWidget {
+
   final String year;
   final String school;
   final String course;
@@ -656,6 +1625,7 @@ class EducationHistoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Row(
       crossAxisAlignment:
           CrossAxisAlignment.start,
@@ -678,24 +1648,31 @@ class EducationHistoryItem extends StatelessWidget {
 
                 decoration: BoxDecoration(
                   color: isFirst
-                      ? const Color(0xFFD4AF37)
-                      : const Color(0xFF242424),
+                      ? const Color(
+                          0xFFD4AF37)
+                      : const Color(
+                          0xFF242424),
 
-                  shape: BoxShape.circle,
+                  shape:
+                      BoxShape.circle,
 
                   border: Border.all(
-                    color: const Color(0xFFD4AF37),
+                    color:
+                        const Color(
+                            0xFFD4AF37),
                     width: 1,
                   ),
                 ),
 
                 child: Icon(
                   icon,
+
                   size: 15,
 
                   color: isFirst
                       ? Colors.black
-                      : const Color(0xFFD4AF37),
+                      : const Color(
+                          0xFFD4AF37),
                 ),
               ),
 
@@ -703,7 +1680,10 @@ class EducationHistoryItem extends StatelessWidget {
                 Container(
                   width: 1,
                   height: 48,
-                  color: const Color(0xFFD4AF37)
+
+                  color:
+                      const Color(
+                          0xFFD4AF37)
                       .withOpacity(0.35),
                 ),
             ],
@@ -732,10 +1712,13 @@ class EducationHistoryItem extends StatelessWidget {
                 Text(
                   year,
 
-                  style: const TextStyle(
-                    color: Color(0xFFD4AF37),
+                  style:
+                      const TextStyle(
+                    color:
+                        Color(0xFFD4AF37),
                     fontSize: 7,
-                    fontWeight: FontWeight.bold,
+                    fontWeight:
+                        FontWeight.bold,
                     letterSpacing: 1.2,
                   ),
                 ),
@@ -745,10 +1728,12 @@ class EducationHistoryItem extends StatelessWidget {
                 Text(
                   school,
 
-                  style: const TextStyle(
+                  style:
+                      const TextStyle(
                     color: Colors.white,
                     fontSize: 11,
-                    fontWeight: FontWeight.bold,
+                    fontWeight:
+                        FontWeight.bold,
                     letterSpacing: 0.4,
                   ),
                 ),
@@ -758,7 +1743,8 @@ class EducationHistoryItem extends StatelessWidget {
                 Text(
                   course,
 
-                  style: const TextStyle(
+                  style:
+                      const TextStyle(
                     color: Colors.white54,
                     fontSize: 8,
                   ),
